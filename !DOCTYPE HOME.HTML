@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My First Website</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      background: #f3f3f3;
+      }
+           header {
+      background-color: #32f383;
+      color: white;
+      padding: 10px 20px;
+      display: flex;
+      align-items: center;
+    }
+
+    .logo {
+      position: absolute;
+      top : 10px;
+      right: 10px; 
+      height: auto; /* Adjust logo height */
+      width: 180px;
+      margin-right: 8px;
+    }
+
+    .site-title {
+      font-size: 24px;
+    }
+
+    nav {
+      background-color: #444;
+      padding: 10px 20px;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      margin: 0 15px;
+      font-weight: bold;
+    }
+
+    nav a:hover {
+      text-decoration: underline;
+    }
+
+    main {
+      padding: 20px;
+    }
+
+    footer {
+      background: #333;
+      color: white;
+      text-align: center;
+      padding: 10px 0;
+      position: fixed;
+      bottom: 0;
+      width: 100%;
+    }
+    .hero-slider {
+      position: relative;
+      width: 100%;
+      height: 400px;
+      overflow: hidden;
+    }
+
+    .slides {
+      display: flex;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.6s ease-in-out;
+    }
+
+    .slide {
+      min-width: 100%;
+      height: 100%;
+      position: relative;
+    }
+
+    .slide img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    /* Arrows */
+    .arrow {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(0,0,0,0.5);
+      color: #fff;
+      padding: 10px;
+      cursor: pointer;
+      z-index: 10;
+      font-size: 24px;
+      border: none;
+    }
+
+    .arrow.left {
+      left: 10px;
+    }
+
+    .arrow.right {
+      right: 10px;
+    }
+
+    /* === REVIEWS SECTION === */
+   .reviews {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 20px;
+  padding: 40px 20px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.review {
+  background: #fff;
+  padding: 20px;
+  width: 300px;
+  border-left: 5px solid #2196F3;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+  box-sizing: border-box;
+}
+
+.review h3 {
+  margin-top: 0;
+}
+
+.review p {
+  color: #555;
+}
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>ST JOSEPH DEGREE COLLEGE </h1>  
+
+
+
+<img src="D:\CLG website\logo.jpg" alt="my logo" class="logo">
+  </header>
+
+  <nav>
+    <a href="D:\CLG website\!DOCTYPE HOME.HTML">Home</a>
+    <a href="D:\CLG website\!DOCTYPE html.HTML">About</a>
+    <a href="D:\CLG website\!DOCTYPE main page.html">Services</a>
+    <a href="D:\CLG website\DOCTYPE004.HTML">Contact</a>
+  </nav>
+   <!-- === HERO IMAGE SLIDER === -->
+  <div class="hero-slider" id="heroSlider">
+    <div class="slides" id="slides">
+      <div class="slide"><img src="D:\CLG website\WhatsApp Image 2025-10-17 at 12.14.13 AM.jpeg" alt="Image 1"></div>
+      <div class="slide"><img src="D:\CLG website\WhatsApp Image 2025-10-17 at 12.16.55 AM.jpeg" alt="Image 2"></div>
+      <div class="slide"><img src="D:\CLG website\WhatsApp Image 2025-10-17 at 12.17.30 AM.jpeg" alt="Image 3"></div>
+      <div class="slide"><img src="D:\CLG website\WhatsApp Image 2025-10-17 at 12.19.40 AM.jpeg" alt="Image 4"></div>
+    </div>
+    <button class="arrow left" onclick="prevSlide()">&#10094;</button>
+    <button class="arrow right" onclick="nextSlide()">&#10095;</button>
+  </div>
+
+  <!-- === REVIEWS === -->
+  <div class="reviews">
+    <div class="review">
+      <h3>Rakesh choudary</h3>
+      <p>"we had a great time in  T-hub excurshion "</p>
+    </div>
+    <div class="review">
+      <h3>Michael B.</h3>
+      <p>"i think it was a great time in t-hub"</p>
+    </div>
+    <div class="review">
+      <h3>Sophia W.</h3>
+      <p>"I  really had a great teaching in st joseph COLLEGE!"</p>
+    </div>
+  </div>
+
+  <!-- === JAVASCRIPT FOR SLIDER === -->
+  <script>
+    let slideIndex = 0;
+    const slides = document.getElementById('slides');
+    const totalSlides = slides.children.length;
+    let autoSlide;
+
+    function showSlide(index) {
+      if (index >= totalSlides) slideIndex = 0;
+      else if (index < 0) slideIndex = totalSlides - 1;
+      else slideIndex = index;
+
+      const offset = -slideIndex * 100;
+      slides.style.transform = `translateX(${offset}%)`;
+    }
+
+    function nextSlide() {
+      showSlide(slideIndex + 1);
+    }
+
+    function prevSlide() {
+      showSlide(slideIndex - 1);
+    }
+
+    function startAutoSlide() {
+      autoSlide = setInterval(() => {
+        nextSlide();
+      }, 4000); // 4 seconds
+    }
+
+    function stopAutoSlide() {
+      clearInterval(autoSlide);
+    }
+
+    // Auto-slide
+    startAutoSlide();
+
+    // Pause on hover
+    const heroSlider = document.getElementById('heroSlider');
+    heroSlider.addEventListener('mouseenter', stopAutoSlide);
+    heroSlider.addEventListener('mouseleave', startAutoSlide);
+  </script>
+
+
+  
+  <footer>
+    &copy; 2025 My Website | All rights reserved
+  </footer>
+
+</body>
+</html>

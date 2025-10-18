@@ -1,0 +1,319 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tech University</title>
+<style>body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #f4f9fc;
+    color: #333;
+}
+
+header {
+    background-color: #1ff23f; /* Dark blue for university theme */
+    color: white;
+    padding: 1rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 1.5rem;
+    font-weight: bold;
+}
+
+nav ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+}
+
+nav ul li {
+    margin: 0 1rem;
+}
+
+nav ul li a {
+    color: white;
+    text-decoration: none;
+    padding: 0.5rem 1rem;
+    transition: background-color 0.3s;
+}
+
+nav ul li a:hover {
+    background-color: #0056b3;
+    border-radius: 4px;
+}
+
+.hamburger {
+    display: none;
+    font-size: 1.5rem;
+    cursor: pointer;
+}
+
+main {
+    padding: 2rem;
+}
+
+section {
+    margin-bottom: 2rem;
+    padding: 1rem;
+    background-color: white;
+    border-radius: 8px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+.news-slider {
+    position: relative;
+    max-width: 800px;
+    margin: 1rem auto;
+    overflow: hidden;
+}
+
+.news-slider img {
+    width: 100%;
+    display: none;
+}
+
+.news-slider img.active {
+    display: block;
+}
+
+footer {
+    background-color: #003366;
+    color: white;
+    text-align: center;
+    padding: 1rem;
+    margin-top: 2rem;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    nav ul {
+        display: none;
+        flex-direction: column;
+        width: 100%;
+        background-color: #003366;
+        position: absolute;
+        top: 60px; /* Height of header */
+        left: 0;
+    }
+
+    nav ul.show {
+        display: flex;
+    }
+
+    .hamburger {
+        display: block;
+    }
+
+    nav ul li {
+        margin: 1rem 0;
+        text-align: center;
+    }
+}</style>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"> <!-- For icons -->
+</head>
+<body><script>document.addEventListener('DOMContentLoaded', () => {
+    const imageUpload = document.getElementById('imageUpload');
+    const addButton = document.getElementById('addButton');
+    const collageContainer = document.getElementById('collageContainer');
+
+    addButton.addEventListener('click', () => {
+        const files = imageUpload.files;
+        
+        if (files.length === 0) {
+            alert('Please select some images first!');
+            return;
+        }
+
+        Array.from(files).forEach(file => {
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const img = document.createElement('img');
+                img.src = e.target.result;
+                img.alt = 'Uploaded image';
+                img.draggable = true;  // Enable dragging
+                img.id = 'img-' + Date.now() + Math.random();  // Unique ID for drag-and-drop
+
+                // Add drag event listeners
+                img.addEventListener('dragstart', dragStart);
+                img.addEventListener('dragover', dragOver);
+                img.addEventListener('drop', drop);
+
+                collageContainer.appendChild(img);  // Add image to the container
+            };
+            reader.readAsDataURL(file);  // Read the file as a data URL
+        });
+
+        // Reset the file input
+        imageUpload.value = '';
+    });
+
+    // Drag and Drop functions
+    function dragStart(e) {
+        e.dataTransfer.setData('text/plain', e.target.id);  // Store the element's ID
+        e.dataTransfer.effectAllowed = 'move';
+    }
+
+    function dragOver(e) {
+        e.preventDefault();  // Necessary to allow dropping
+        e.dataTransfer.dropEffect = 'move';
+    }
+
+    function drop(e) {
+        e.preventDefault();
+        const id = e.dataTransfer.getData('text/plain');  // Get the dragged element's ID
+        const draggableElement = document.getElementById(id);
+        const targetElement = e.target;  // The element being dropped on
+
+        if (targetElement.tagName === 'IMG' && targetElement !== draggableElement) {
+            // Reorder: Insert the dragged element before the target element
+            collageContainer.insertBefore(draggableElement, targetElement);
+        }
+    }
+});
+// server.js
+const express = require('express');
+const fs = require('fs');
+const path = require('path');
+const bodyParser = require('body-parser');
+
+const app = express();
+const PORT = 3000;
+
+// Middleware
+app.use(bodyParser.json());
+
+// File to store data
+const DATA_FILE = path.join(__dirname, 'data.json');
+
+// Utility function to read data from file
+function readData() {
+    if (!fs.existsSync(DATA_FILE)) {
+        return [];
+    }
+    const rawData = fs.readFileSync(DATA_FILE);
+    return JSON.parse(rawData);
+}
+
+// Utility function to write data to file
+function writeData(data) {
+    fs.writeFileSync(DATA_FILE, JSON.stringify(data, null, 2)); // pretty print
+}
+
+// Endpoint to get all entries
+app.get('/data', (req, res) => {
+    const data = readData();
+    res.json(data);
+});
+
+// Endpoint to add new entry in an organized order (sorted by "name")
+app.post('/data', (req, res) => {
+    const newEntry = req.body; // expected JSON { name: 'John', age: 30, ... }
+
+    if (!newEntry.name) {
+        return res.status(400).json({ error: 'Name is required' });
+    }
+
+    const data = readData();
+    data.push(newEntry);
+
+    // Sort data by name alphabetically
+    data.sort((a, b) => a.name.localeCompare(b.name));
+
+    writeData(data);
+
+    res.json({ message: 'Data saved successfully', data });
+});
+
+// Start server
+app.listen(PORT, () => {
+    console.log(`Server is running on http://localhost:${PORT}`);
+});
+
+</script>
+    <header>
+        <div class="logo">ST joseph degree college</div>
+        <nav>
+            <ul id="navMenu">
+                <li><a href="D:\CLG website\!DOCTYPE HOME.HTML">Home</a></li>
+                <li><a href="D:\CLG website\!DOCTYPE html.HTML">About</a></li>
+                <li><a href="D:\CLG website\!DOCTYPE003.html">GALLERY</a></li>
+                <li><a href="D:\CLG website\!DOCTYPE002.html">COURSES</a></li>
+                <li><a href="D:\CLG website\DOCTYPE004.HTML">Contact US</a></li>
+            </ul>
+            <div class="hamburger" id="hamburger">
+                <i class="fas fa-bars"></i>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section id="home">
+            <h1>Welcome to ST joseph degree collage</h1>
+            <p>Your gateway to excellence in education and innovation.</p>
+            <div class="news-slider">
+                <img src="C:\Users\VENU KUMARI\OneDrive\Pictures\Screenshots\Screenshot (1).png800x400?text=News+1" alt="News 1" class="slide active">
+                <img src="https://via.placeholder.com/800x400?text=News+2" alt="News 2" class="slide">
+                <img src="https://via.placeholder.com/800x400?text=News+3" alt="News 3" class="slide">
+            </div>
+        </section>
+
+        <section id="about">
+            <h2>About Us</h2>
+            <p>Tech University is a leading institution dedicated to providing high-quality education in science, technology, engineering, and mathematics. Established in 1990, we have a vibrant community of students and faculty.</p>
+        </section>
+
+        <section id="academics">
+            <h2>Academics</h2>
+            <p>Explore our wide range of programs including Computer Science, Engineering, Business, and Arts. We offer undergraduate, graduate, and doctoral degrees.</p>
+            <ul>
+                <li>Computer Science</li>
+                <li>Electrical Engineering</li>
+                <li>Business Administration</li>
+                <li>Fine Arts</li>
+            </ul>
+        </section>
+
+        <section id="admissions">
+            <h2>Admissions</h2>
+            <p>Apply to Tech University today! Fill out the form below to get in touch.</p>
+            <form id="contactForm">
+                <label for="name">Name:</label><br><br>
+
+
+                <input type="text" id="name" required>
+                
+                <label for="email">Email:</label><br>
+
+                <input type="email" id="email" required>
+                
+                <label for="message">Message:</label><br>
+                <textarea id="message" required></textarea>
+                
+                <button type="submit">Submit</button>
+            </form>
+        </section>
+
+        <section id="contact">
+            <h2>Contact Us</h2>
+            <p>Email: stjoseph@gmail.com</p>
+            <p>Phone: (+91)12345 67890</p>
+            <p>Address: st joseph collage, hyderabad, attapur,india</p>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 g.murali. All rights reserved.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

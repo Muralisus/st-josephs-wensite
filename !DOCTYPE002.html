@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Osmania University - Courses</title>
+<style>body {
+  margin: 0;
+  font-family: "Segoe UI", Arial, sans-serif;
+  background-color: #f5f7fb;
+  color: #222;
+}
+
+header {
+  background-color: #17f80e;
+  color: white;
+  padding: 10px 20px;
+}
+ .logo {
+      position: absolute;
+      top : 0px;
+      left: 0px; 
+      height: auto; /* Adjust logo height */
+      width: 80px;
+      margin-left: 0px;
+    }
+
+    
+.nav-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.nav-bar h1 {
+  font-family: 'Times New Roman', serif;
+  font-size: 24px;
+  margin: 0;
+}
+
+.nav-bar ul {
+  list-style: none;
+  display: flex;
+  gap: 20px;
+  margin: 0;
+  padding: 0;
+}
+
+.nav-bar a {
+  color: white;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.nav-bar a.active, .nav-bar a:hover {
+  text-decoration: underline;
+  color: #ffd700;
+}
+
+.hero {
+ 
+  text-align: center;
+  color: white;
+  padding: 80px 20px;
+  background-color: rgba(0,0,0,0.6);
+  background-blend-mode: multiply;
+}
+
+.hero h2 {
+  font-size: 36px;
+  margin-bottom: 10px;
+}
+
+.hero p {
+  font-size: 18px;
+}
+
+.blog-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 25px;
+  padding: 40px 20px;
+  max-width: 1200px;
+  margin: auto;
+}
+
+.blog-card {
+  background: white;
+  border-radius: 10px;
+  box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+  overflow: hidden;
+  transition: transform 0.2s, box-shadow 0.2s;
+  cursor: pointer;
+}
+
+.blog-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+}
+
+.blog-card img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+}
+
+.blog-card .content {
+  padding: 20px;
+}
+
+.blog-card h3 {
+  color: #002b5c;
+  margin: 0 0 10px;
+}
+
+.blog-card p {
+  color: #444;
+}
+
+.blog-card button {
+  background-color: #002b5c;
+  color: white;
+  border: none;
+  padding: 8px 14px;
+  border-radius: 5px;
+  margin-top: 10px;
+  cursor: pointer;
+}
+
+.blog-card button:hover {
+  background-color: #004b9b;
+}
+
+footer {
+  text-align: center;
+  background-color: #002b5c;
+  color: white;
+  padding: 15px 0;
+  margin-top: 40px;
+}
+</style>
+
+  <link rel="stylesheet" href="courses.css">
+  <script defer src="courses.js"></script>
+</head>
+<body>
+  <header>
+    <div class="nav-bar">
+<img src="file:///D:\CLG website\logo.jpg"alt="my logo" class="logo">
+
+      <h1>........st joseph degree college</h1>
+      <nav>
+        <ul>
+          <li><a href="D:\CLG website\!DOCTYPE HOME.HTML">Home</a></li>
+          <li><a href="D:\CLG website\!DOCTYPE003.html">Achievements</a></li>
+          <li><a href="courses.html" class="active">Courses</a></li>
+          <li><a href="D:\CLG website\!DOCTYPE001.html">FACULTY</a></li>
+          <li><a href="D:\CLG website\DOCTYPE004.HTML">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <h2>Explore Our Courses</h2>
+    <p>Discover the diverse undergraduate programs offered at Osmania University.</p>
+  </section>
+
+  <main class="blog-container">
+    <article class="blog-card" data-link="bcom.html">
+      <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f" alt="BCom">
+      <div class="content">
+        <h3>Bachelor of Commerce (B.Com)</h3>
+        <p>Develop strong foundations in business, finance, and accounting to excel in corporate and entrepreneurial careers.</p>
+        <a href="D:\CLG website\DOCTYPE004.HTML" class="button">click here</a>
+      </div>
+    </article>
+
+    <article class="blog-card" data-link="bsc-computer-science.html">
+      <img src="https://images.unsplash.com/photo-1519389950473-47ba0277781c" alt="BSc Computer Science">
+      <div class="content">
+        <h3>B.Sc Computer Science</h3>
+        <p>Gain technical expertise in software development, data analysis, and computer systems through hands-on projects.</p>
+        <a href="D:\CLG website\DOCTYPE004.HTML" class="button">click here</a>
+      </div>
+    </article>
+
+    <article class="blog-card" data-link="bba.html">
+      <img src="https://images.unsplash.com/photo-1557426272-fc759fdf7a8d" alt="BBA">
+      <div class="content">
+        <h3>Bachelor of Business Administration (BBA)</h3>
+        <p>Learn essential business and management skills to lead organizations in a globalized economy.</p>
+        <a href="D:\CLG website\DOCTYPE004.HTML"class="button">click here</a>
+      </div>
+    </article>
+
+    <article class="blog-card" data-link="bca.html">
+      <img src="https://images.unsplash.com/photo-1519389950473-47ba0277781c" alt="BCA">
+      <div class="content">
+        <h3>Bachelor of Computer Applications (BCA)</h3>
+        <p>Explore programming, database management, and web technologies to build a career in IT and software development.</p>
+        <a href="D:\CLG website\DOCTYPE004.HTML" class="button">click here</a>
+      </div>
+    </article>
+
+    <article class="blog-card" data-link="other-courses.html">
+      <img src="https://images.unsplash.com/photo-1523580846011-d3a5bc25702b" alt="Other Courses">
+      <div class="content">
+        <h3>Other Courses</h3>
+        <p>Explore a wide range of programs including BA, BSW, and interdisciplinary degrees designed for holistic learning.</p>
+        <a href="D:\CLG website\DOCTYPE004.HTML" class="button">click here</a>
+
+      </div>
+    </article>
+  </main>
+
+  <footer>
+    <p>© 2025 Osmania University | All Rights Reserved</p>
+  </footer>
+</body>
+</html>
